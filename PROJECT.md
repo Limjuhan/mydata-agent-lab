@@ -57,7 +57,6 @@ Java 21 / Spring Boot 4.1 / Gradle / JPA / PostgreSQL / RabbitMQ / Redis / Docke
 | M5 | Docker, CI, README | M3 자동화 보완 |
 | M6 | - | 구현↔리뷰 자동 루프 완성 (반복 상한 필수), 리뷰어 검수 성능 측정 |
 | M7 | - | 회고: 에이전트 실패 사례, 사람이 개입한 지점, 측정 결과 |
-| 선택 | 클라우드(NCP/AWS/GCP 중 하나) 배포 1회. M5 이후 여유가 있을 때 | - |
 
 M0~M5에서도 마일스톤마다 리뷰어 에이전트가 diff를 검토한다.
 

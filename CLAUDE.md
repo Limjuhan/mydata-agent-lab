@@ -1,6 +1,6 @@
 # mydata-agent-lab
 
-프로젝트 목표와 범위는 PROJECT.md를 먼저 읽을 것.
+프로젝트 목표와 범위는 PROJECT.md를, 하네스 구조와 작업별 절차는 docs/harness.md를 먼저 읽을 것.
 
 ## 스택
 Java 21 / Spring Boot 4.1 / Gradle / JPA / PostgreSQL / RabbitMQ / Redis / Docker Compose / GitHub Actions
@@ -21,6 +21,9 @@ Java 21 / Spring Boot 4.1 / Gradle / JPA / PostgreSQL / RabbitMQ / Redis / Docke
    - 타입: feat(기능), fix(버그 수정), docs(문서), test(테스트), refactor(동작 변화 없는 구조 개선), chore(설정·빌드), ci(CI)
    - 예: `feat(M1): 거래 엔티티 추가`, `fix(M2): 중복 거래 저장 방지`. 마일스톤과 무관하면 괄호를 생략한다.
 6. 작업은 `main`이 아닌 별도 브랜치(예: `feat/m1-domain`)에서 하고 PR로 올린다. PR 병합은 내가 diff를 확인한 뒤 결정한다.
+7. 기술·구조를 결정하면 docs/decisions.md에 상황, 대안, 이유, 감수하는 점을 남긴다. 내가 승인한 결정만 적는다.
+8. 오류는 docs/harness.md의 오류 수정 절차를 따른다: 재현 → 원인 확인 → 실패하는 테스트 → 수정 → 전체 테스트 → 하네스 보완.
+9. 내가 참고용으로 보여준 자료는 요청 없이 문서나 코드에 넣지 않는다.
 
 ## 에이전트 역할
 - 구현 에이전트: 계획 제시 → 승인 후 구현 → 테스트 실행

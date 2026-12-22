@@ -2,7 +2,7 @@
 
 # 🏦 mydata-agent-lab
 
-**AI 코딩 에이전트로 프로젝트 생성부터 검수 자동화까지 해보는 금융 백엔드 실험**
+**AI 코딩 에이전트와 하네스로 프로젝트의 생성, 수정, 오류 수정, 검수까지 해보는 금융 백엔드 실험**
 
 ![Java](https://img.shields.io/badge/Java-21-007396?style=flat-square)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1-6DB33F?style=flat-square&logo=springboot&logoColor=white)
@@ -39,7 +39,7 @@ flowchart LR
 - **에이전트끼리의 동의는 검증이 아닙니다.** 테스트 통과와 사람의 최종 확인이 기준입니다.
 - **실패도 기록합니다.** 에이전트가 틀린 부분과 리뷰어가 놓친 부분을 [작업 기록](docs/agent-log.md)에 남깁니다.
 
-에이전트 정의: [implementer](.claude/agents/implementer.md) · [reviewer](.claude/agents/reviewer.md)
+자세한 구조와 오류 수정 절차는 [하네스 구성](docs/harness.md)에 있습니다. 에이전트 정의: [implementer](.claude/agents/implementer.md) · [reviewer](.claude/agents/reviewer.md)
 
 ## 목표 구조
 
@@ -101,4 +101,6 @@ docker compose up -d
 
 - [PROJECT.md](PROJECT.md): 목표, 범위, 마일스톤
 - [CLAUDE.md](CLAUDE.md): 에이전트가 지키는 작업 규칙
+- [docs/harness.md](docs/harness.md): 하네스 구성 요소와 작업별 절차
+- [docs/decisions.md](docs/decisions.md): 기술과 구조를 선택한 이유
 - [docs/agent-log.md](docs/agent-log.md): 마일스톤별 에이전트 작업 기록

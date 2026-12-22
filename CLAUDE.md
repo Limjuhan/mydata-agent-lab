@@ -20,6 +20,7 @@ Java 21 / Spring Boot 4.1 / Gradle / JPA / PostgreSQL / RabbitMQ / Redis / Docke
 5. 커밋 메시지는 Conventional Commits 형식 `타입(마일스톤): 설명`을 항상 따른다. 커밋은 내가 요청할 때만 한다.
    - 타입: feat(기능), fix(버그 수정), docs(문서), test(테스트), refactor(동작 변화 없는 구조 개선), chore(설정·빌드), ci(CI)
    - 예: `feat(M1): 거래 엔티티 추가`, `fix(M2): 중복 거래 저장 방지`. 마일스톤과 무관하면 괄호를 생략한다.
+6. 작업은 `main`이 아닌 별도 브랜치(예: `feat/m1-domain`)에서 하고 PR로 올린다. PR 병합은 내가 diff를 확인한 뒤 결정한다.
 
 ## 에이전트 역할
 - 구현 에이전트: 계획 제시 → 승인 후 구현 → 테스트 실행

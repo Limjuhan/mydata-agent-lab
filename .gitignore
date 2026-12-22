@@ -1,0 +1,18 @@
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Build
+.gradle/
+build/
+out/
+
+# Secrets / local settings
+.env
+.claude/settings.local.json
+
+# Logs / OS
+*.log
+.DS_Store
+Thumbs.db

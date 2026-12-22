@@ -1,0 +1,53 @@
+services:
+  postgres:
+    image: postgres:17.12-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?.env.example을 .env로 복사하세요}
+      POSTGRES_USER: ${POSTGRES_USER:?.env.example을 .env로 복사하세요}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?.env.example을 .env로 복사하세요}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      # $$는 컨테이너 안의 환경변수를 쓰겠다는 뜻이다.
+      # -h로 TCP를 검사한다. 소켓만 보면 최초 초기화용 임시 서버도 준비된 것으로 잡힌다.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:4.2.9-management-alpine
+    # RabbitMQ는 호스트 이름별로 데이터를 저장하므로, 고정해야 재생성 후에도 데이터가 유지된다.
+    hostname: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:?.env.example을 .env로 복사하세요}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?.env.example을 .env로 복사하세요}
+    ports:
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      # ping은 런타임 응답만 보므로, 앱이 실제로 접속할 5672 포트가 열렸는지 확인한다.
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_listener", "5672"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 20s
+
+  redis:
+    # 캐시 전용이라 볼륨을 두지 않는다. 데이터가 사라져도 DB에서 다시 채운다.
+    image: redis:8.4.10-alpine
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres-data:
+  rabbitmq-data:

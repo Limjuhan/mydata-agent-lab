@@ -1,0 +1,4 @@
+rootProject.name = 'mydata-agent-lab'
+
+include 'app'
+include 'mock-bank'
